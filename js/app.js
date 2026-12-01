@@ -48,13 +48,15 @@ var today = ER.today = function(){ return fakeToday || realToday(); };
 ER.setToday = function(d){ fakeToday = d && SRS.isYmd(d) ? d : null; updateBadge(); };
 
 /* ========== 设置 ========== */
-var settings = ER.settings = Object.assign({accent:'en-US',auto:false,size:'20',email:'',text:'',newPerDay:3,cet6:false,reviewMode:'dictation',reviewLimit:30,retention:.9}, lsGet('er_settings',{}));
-if((+settings.reviewPolicy||0)<6){
-  settings.reviewPolicy=6;settings.reviewMode='dictation';settings.newPerDay=Math.min(3,Math.max(0,+settings.newPerDay||0));settings.reviewLimit=15;settings.retention=.9;
-  lsSet('er_settings',settings,true);lsSet('er_settings_at',Date.now(),true);
-}
-if((+settings.reviewPolicy||0)<7){
-  settings.reviewPolicy=7;settings.reviewLimit=30;settings.reviewLimits={dictation:30,reading:30,balanced:30};
+var settings = ER.settings = Object.assign({accent:'en-US',auto:false,size:'20',email:'',text:'',newPerDay:10,cet6:false,reviewMode:'adaptive',reviewLimit:40,retention:.9}, lsGet('er_settings',{}));
+if((+settings.reviewPolicy||0)<8){
+  var prevPolicy=+settings.reviewPolicy||0;
+  settings.reviewPolicy=8;
+  settings.reviewMode='adaptive';
+  settings.reviewLimit=40;
+  settings.retention=.9;
+  if(prevPolicy>=6 && prevPolicy<8 && +settings.newPerDay===3) settings.newPerDay=10;
+  else if(settings.newPerDay==null) settings.newPerDay=10;
   lsSet('er_settings',settings,true);lsSet('er_settings_at',Date.now(),true);
 }
 function settingsSig(){ var o=Object.assign({},settings); delete o.text; return JSON.stringify(o); }
@@ -207,7 +209,7 @@ ER.restoreKnownWords = function(entries){
     if(!k||seen[sk]!=='known'||ER.findWord(word)) return;
     var v=fixType({word:word,forms:[],phonetic:x.phonetic||'',zh:x.zh||'',en:x.en||'',
       sentence:x.ex||x.sentence||'',sentence_zh:x.exzh||x.sentence_zh||'',date:t,audio:x.audio||'',
-      source:x.level||x.source||'cet4',srs:SRS.markKnown(SRS.init(t),t),
+      source:x.level||x.source||'cet4',srs:SRS.markKnown(SRS.init(t),t,word),
       updatedAt:Math.max(Date.now(),(+tombs[k]||0)+1)});
     vocab.push(v); restored.push(sk); seen[sk]='learn';
   });
@@ -349,6 +351,16 @@ function renderArticle(a, isNewest){
     });
     h+='</div><div class="row"><button id="btnAddAllKw">全部加入生词本</button></div></div>';
   }
+  if(a.phrases&&a.phrases.length){
+    h+='<div class="card"><details class="art-phrases"><summary><b>💬 本文实用短语 / 搭配（'+a.phrases.length+' 条）</b><span class="hint"> · 收藏后将以语境填空与词块重组方式复习</span></summary><div class="kw-list" style="margin-top:10px">';
+    a.phrases.forEach(function(ph,pi){
+      var saved=inVocab(ph.text);
+      h+='<div class="kw is-ph"><div class="kw-top"><span class="kw-w">'+esc(ph.text)+'</span></div>'+
+        '<div class="kw-zh">'+esc(ph.meaning_zh)+'</div><div class="kw-ops"><button data-kwsay="'+esc(ph.text)+'">🔊</button>'+
+        '<button data-phadd="'+pi+'" class="'+(saved?'':'primary')+'">'+(saved?'✓ 已在生词本':'＋ 收藏短语')+'</button></div></div>';
+    });
+    h+='</div></details></div>';
+  }
   $('articleBox').innerHTML=h;
   syncZhAll();
   refreshHighlights();
@@ -393,15 +405,30 @@ function sentenceFor(word, root){
   for(var i=0;i<sp.length;i++){ var w=sp[i].getAttribute('data-w'); if(w===word||candidates(w).indexOf(word)>=0||forms.indexOf(w)>=0){ var s=sp[i].closest('.sent'); if(s&&!s.closest('h2')) return s.textContent.replace(/\s+/g,' ').trim(); } }
   return '';
 }
+function sentenceForPhrase(text, root){
+  var normT=phNorm(text); if(!normT) return '';
+  var sents=root.querySelectorAll('.sent');
+  for(var i=0;i<sents.length;i++){
+    var raw=sents[i].textContent.replace(/\s+/g,' ').trim();
+    if(phNorm(raw).indexOf(normT)>=0) return raw;
+  }
+  return '';
+}
 function addKeyWord(k){
   if(inVocab(k.word)) return false;
   var root=$('articleReader')||document;
   ER.addWord({word:k.word.toLowerCase(),phonetic:k.phonetic||'',zh:k.meaning_zh||'',sentence:sentenceFor(k.word.toLowerCase(),root),source:'reading',article:currentArticle&&currentArticle.date});
   return true;
 }
+function addArticlePhrase(ph){
+  if(!ph||!ph.text||inVocab(ph.text)) return false;
+  var root=$('articleReader')||document;
+  ER.addWord({word:ph.text.trim(),type:'phrase',zh:ph.meaning_zh||'',sentence:sentenceForPhrase(ph.text,root),source:'reading',article:currentArticle&&currentArticle.date});
+  return true;
+}
 $('articleBox').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b||!currentArticle) return;
-  var kws=currentArticle.key_words||[];
+  var kws=currentArticle.key_words||[], phs=currentArticle.phrases||[];
   if(b.dataset.zh!=null){
     e.preventDefault();
     var i=+b.dataset.zh; setParaZh(i,!zhMem.shown[i]); syncZhAll();
@@ -414,7 +441,12 @@ $('articleBox').addEventListener('click',function(e){
   else if(b.dataset.kwadd){
     var k=kws.find(function(x){return x.word===b.dataset.kwadd;});
     if(inVocab(k.word)){ toast('「'+k.word+'」已在生词本'); return; }
-    addKeyWord(k); toast('已加入生词本，今天就会出现在复习里'); b.textContent='✓ 已在生词本'; b.classList.remove('primary');
+    addKeyWord(k); toast('已加入生词本，今天就会安排初学'); b.textContent='✓ 已在生词本'; b.classList.remove('primary');
+  } else if(b.dataset.phadd!=null){
+    var ph=phs[+b.dataset.phadd];
+    if(!ph) return;
+    if(inVocab(ph.text)){ toast('「'+ph.text+'」已在生词本'); return; }
+    addArticlePhrase(ph); toast('短语已加入生词本，将以词块/语境方式复习'); b.textContent='✓ 已在生词本'; b.classList.remove('primary');
   } else if(b.id==='btnAddAllKw'){
     var n=0; kws.forEach(function(k){ if(addKeyWord(k)) n++; });
     toast(n?'已加入 '+n+' 个重点词':'重点词都已在生词本'); renderArticle(currentArticle, articleIndex&&articleIndex[0]&&articleIndex[0].date===currentArticle.date);
@@ -449,47 +481,62 @@ var hideZh=false;
 $('btnHideZh').onclick=function(){hideZh=!hideZh;this.textContent=hideZh?'显示中文':'遮住中文';renderVocab();};
 function srsPill(v){
   var s=v.srs, t=today(); if(!s) return '';
-  var due=ReviewPlan.dueDate(v,settings);
-  var stable=SRS.isMastered(s), label=stable?'词义已通过延迟验证':'词义阶段 '+s.stage+'/'+SRS.MAX_STAGE;
-  if(due<=t) return '<span class="stage due">'+esc(label)+' · 今天复习</span>';
-  return '<span class="stage'+(stable?' done':'')+'">'+esc(label)+' · '+esc(due.slice(5))+' 复习</span>';
+  if(s.suspended) return '<span class="stage susp">已暂停</span>';
+  var leech=SRS.isLeech(s);
+  var badge=leech?'<span class="stage leech">⚠️ 顽固词</span>':'';
+  if(!s.reps&&!s.known) return badge+'<span class="stage due">待初学</span>';
+  var due=SRS.dueDate(s), stable=SRS.isMastered(s);
+  var days=SRS.diffDays(t, due);
+  var dueText=days<=0?'今天到期':days===1?'明天复习':days+' 天后复习';
+  return badge+'<span class="stage'+(days<=0?' due':stable?' done':'')+'">'+esc(dueText)+'</span>';
 }
-function skillSummary(s){
-  var names={meaning:'词义',usage:'语境',spelling:'拼写'}, skills=s.skills||{};
-  return Object.keys(names).map(function(k){
-    var p=skills[k];
-    return names[k]+'：'+(!p||p.active===false?'尚未练习':'阶段 '+p.stage+'/'+SRS.MAX_STAGE);
-  }).join(' · ');
+function memoryTelemetry(v){
+  var s=v.srs, t=today(); if(!s) return '';
+  if(s.suspended) return '已暂停复习 · 点击右侧 ▶ 可随时恢复';
+  if(!s.reps&&!s.known) return '尚未进入遗忘曲线 · 下次进入复习页自动安排初学编码';
+  var st=Math.round(SRS.stability(s)*10)/10;
+  var r=SRS.retrievability(s,t);
+  var stageNames={new:'新词编码',recall:'词义提取',cloze:'语境填空/词块',dictation:'听音产出'};
+  var nextTask=stageNames[SRS.ladderStage(s)]||'词义提取';
+  return '记忆稳定度 '+st+' 天'+(r!=null?' · 当前保留率 '+Math.round(r*100)+'%':'')+' · 下次题型：'+nextTask;
 }
 function renderVocab(){
   var q=$('vocabFilter').value.trim().toLowerCase();
-  var list=vocab.slice();
+  var list=vocab.slice(), t=today();
   var sort=$('vocabSort').value, srcF=$('vocabSrc').value;
-  if(sort==='new') list.reverse(); else if(sort==='az') list.sort(function(a,b){return a.word.localeCompare(b.word);});
-  else if(sort==='due') list.sort(function(a,b){var ad=ReviewPlan.dueDate(a,settings),bd=ReviewPlan.dueDate(b,settings);return ad<bd?-1:ad>bd?1:0;});
+  if(sort==='new') list.reverse();
+  else if(sort==='az') list.sort(function(a,b){return a.word.localeCompare(b.word);});
+  else if(sort==='due') list.sort(function(a,b){var ad=SRS.dueDate(a.srs)||'9999',bd=SRS.dueDate(b.srs)||'9999';return ad<bd?-1:ad>bd?1:0;});
+  else if(sort==='weak') list.sort(function(a,b){
+    var ra=SRS.retrievability(a.srs,t), rb=SRS.retrievability(b.srs,t);
+    return (ra==null?1.1:ra)-(rb==null?1.1:rb);
+  });
   if(srcF==='reading') list=list.filter(function(v){return v.source==='reading';});
   else if(srcF==='cet') list=list.filter(function(v){return /^cet/.test(v.source);});
   else if(srcF==='manual') list=list.filter(function(v){return v.source==='manual';});
   else if(srcF==='phrase') list=list.filter(function(v){return v.type==='phrase';});
   else if(srcF==='word') list=list.filter(function(v){return v.type!=='phrase';});
+  else if(srcF==='due') list=list.filter(function(v){return !v.srs.suspended&&SRS.isDue(v.srs,t);});
+  else if(srcF==='leech') list=list.filter(function(v){return SRS.isLeech(v.srs);});
+  else if(srcF==='suspended') list=list.filter(function(v){return !!v.srs.suspended;});
   if(q) list=list.filter(function(v){return v.word.toLowerCase().indexOf(q)>=0||(v.zh||'').indexOf(q)>=0||(v.note||'').toLowerCase().indexOf(q)>=0;});
   if(!list.length){
     var bk=!vocab.length&&ER.autoBackups()[0];
-    $('vocabList').innerHTML='<p class="muted" style="text-align:center;margin:30px 0">'+(vocab.length?'没有匹配的生词':'生词本还是空的。<br>在阅读时查词，点击「加入生词本」即可收藏；复习页每天也会带你学新的四六级词。')+'</p>'+
+    $('vocabList').innerHTML='<p class="muted" style="text-align:center;margin:30px 0">'+(vocab.length?'没有匹配的词条':'生词本还是空的。<br>在阅读时查词或收藏短语，点击「加入生词本」即可；复习页每天也会按遗忘曲线带你学习四六级词。')+'</p>'+
       (bk?'<div class="restore-box" id="restoreBox"><p>发现本机的自动备份：<b>'+bk.n+'</b> 条'+(bk.at?'（保存于 '+esc(new Date(bk.at).toLocaleString('zh-CN'))+'）':'')+'</p><button class="primary" id="btnRestoreAuto">♻️ 从自动备份恢复</button></div>':'');
     var rb=$('btnRestoreAuto'); if(rb) rb.onclick=function(){ var n=ER.restoreAutoBackup(); toast('已从自动备份恢复，生词本现有 '+n+' 条'); renderVocab(); if(ER.views.review.refresh) ER.views.review.refresh(); };
     return;
   }
   $('vocabList').innerHTML=list.map(function(v){
     var srcTag = v.source==='cet4'?'四级':v.source==='cet6'?'六级':v.source==='manual'?'手动添加':'阅读';
-    var ph=v.type==='phrase';
-    return '<div class="vitem'+(ph?' is-phrase':'')+(hideZh?' hide-zh':'')+'" data-key="'+esc(v.word)+'"><div class="top">'+(ph?'<span class="ptag">短语</span>':'')+'<span class="vw">'+esc(v.word)+'</span><span class="pop-ipa">'+esc(ER.fmtIpa(v.phonetic))+'</span>'+srsPill(v)+
-      '<span class="ops"><button data-say="'+esc(v.word)+'" title="发音">🔊</button><button data-edit="'+esc(v.word)+'" title="修改中文意思">✏️</button><button class="danger" data-del="'+esc(v.word)+'">删除</button></span></div>'+
+    var ph=v.type==='phrase', susp=!!v.srs.suspended;
+    return '<div class="vitem'+(ph?' is-phrase':'')+(susp?' is-susp':'')+(hideZh?' hide-zh':'')+'" data-key="'+esc(v.word)+'"><div class="top">'+(ph?'<span class="ptag">短语</span>':'')+'<span class="vw">'+esc(v.word)+'</span><span class="pop-ipa">'+esc(ER.fmtIpa(v.phonetic))+'</span>'+srsPill(v)+
+      '<span class="ops"><button data-say="'+esc(v.word)+'" title="发音">🔊</button><button data-edit="'+esc(v.word)+'" title="修改中文或助记笔记">✏️</button><button data-susp="'+esc(v.word)+'" title="'+(susp?'恢复复习':'暂停复习')+'">'+(susp?'▶ 恢复':'⏸ 暂停')+'</button><button class="danger" data-del="'+esc(v.word)+'">删除</button></span></div>'+
       '<div class="vzh">'+esc(v.zh||'（无中文释义）')+'</div>'+
       (v.sentence?'<div class="vs">'+highlightIn(v.sentence,v)+'</div>':'')+
-      (v.note?'<div class="vnote">📝 '+esc(v.note)+'</div>':'')+
-      '<div class="vd vskills">'+esc(skillSummary(v.srs))+'</div>'+
-      '<div class="vd">'+esc(v.date||'')+' · 来源：'+srcTag+' · 已作答 '+(v.srs.reps||0)+' 次'+(v.srs.lapses?'，需要重练 '+v.srs.lapses+' 次':'')+'</div></div>';
+      (v.note?'<div class="vnote">💡 '+esc(v.note)+'</div>':'')+
+      '<div class="vd vskills">'+esc(memoryTelemetry(v))+'</div>'+
+      '<div class="vd">'+esc(v.date||'')+' · 来源：'+srcTag+' · 已复习 '+(v.srs.reps||0)+' 次'+(v.srs.lapses?' · 遗忘 '+v.srs.lapses+' 次':'')+'</div></div>';
   }).join('');
 }
 ER.renderVocab = renderVocab;
@@ -510,17 +557,23 @@ $('vocabList').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b) return;
   if(b.dataset.del){ if(confirm('从生词本删除「'+b.dataset.del+'」？（复习进度也会删除）')){ ER.removeWord(b.dataset.del); renderVocab(); } }
   else if(b.dataset.say){ var v=ER.findWord(b.dataset.say); speak(b.dataset.say, v&&v.audio); }
+  else if(b.dataset.susp){
+    var vp=ER.findWord(b.dataset.susp);
+    if(vp){ vp.srs=SRS.setSuspended(vp.srs,!vp.srs.suspended,today()); saveVocab(); toast(vp.srs.suspended?'已暂停「'+vp.word+'」':'已恢复「'+vp.word+'」'); renderVocab(); }
+  }
   else if(b.dataset.edit){
     var item=b.closest('.vitem'), ve=ER.findWord(b.dataset.edit); if(!item||!ve) return;
     var z=item.querySelector('.vzh'); if(item.querySelector('.vedit')) return;
-    z.outerHTML='<div class="vedit"><textarea class="vedit-zh" rows="2" placeholder="中文意思">'+esc(ve.zh||'')+'</textarea>'+
-      '<div class="row" style="margin-top:4px"><button class="primary" data-save="'+esc(ve.word)+'">保存</button><button data-cancel="1">取消</button></div></div>';
+    z.outerHTML='<div class="vedit"><label class="hint">中文意思</label><textarea class="vedit-zh" rows="2" placeholder="中文意思">'+esc(ve.zh||'')+'</textarea>'+
+      '<label class="hint">💡 个人助记 / 联想 / 例句笔记（可选）</label><textarea class="vedit-note" rows="2" placeholder="写一句自己的联想或造句，强化记忆">'+esc(ve.note||'')+'</textarea>'+
+      '<div class="row" style="margin-top:6px"><button class="primary" data-save="'+esc(ve.word)+'">保存</button><button data-cancel="1">取消</button></div></div>';
     var ta=item.querySelector('.vedit-zh'); try{ta.focus();ta.select();}catch(err){}
   }
   else if(b.dataset.save){
-    var vs=ER.findWord(b.dataset.save), val=b.closest('.vitem').querySelector('.vedit-zh').value.replace(/\s+/g,' ').trim();
+    var boxEl=b.closest('.vitem'), vs=ER.findWord(b.dataset.save), val=boxEl.querySelector('.vedit-zh').value.replace(/\s+/g,' ').trim();
+    var noteEl=boxEl.querySelector('.vedit-note'), noteVal=noteEl?noteEl.value.trim():'';
     if(!val){ toast('中文意思不能为空'); return; }
-    if(vs){ vs.zh=val; saveVocab(); toast('已保存中文意思'); }
+    if(vs){ vs.zh=val; vs.note=noteVal; saveVocab(); toast('已保存修改'); }
     renderVocab();
   }
   else if(b.dataset.cancel){ renderVocab(); }
@@ -532,8 +585,8 @@ function download(name, text, type){
 }
 $('btnExport').onclick=function(){
   if(!vocab.length){toast('生词本为空');return;}
-  var rows=[['单词/短语','类型','音标','中文释义','英文释义','原句','备注','日期','复习阶段','下次复习']];
-  vocab.forEach(function(v){rows.push([v.word,v.type==='phrase'?'短语':'单词',v.phonetic||'',v.zh||'',v.en||'',v.sentence||'',v.note||'',v.date||'',v.srs.stage,v.srs.due]);});
+  var rows=[['单词/短语','类型','音标','中文释义','英文释义','原句','备注','日期','记忆稳定度(天)','遗忘次数','下次复习']];
+  vocab.forEach(function(v){rows.push([v.word,v.type==='phrase'?'短语':'单词',v.phonetic||'',v.zh||'',v.en||'',v.sentence||'',v.note||'',v.date||'',Math.round(SRS.stability(v.srs)*10)/10,v.srs.lapses||0,v.srs.due]);});
   var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');
   download('生词本_'+today()+'.csv','\ufeff'+csv,'text/csv;charset=utf-8');
   toast('已导出 '+vocab.length+' 条');
