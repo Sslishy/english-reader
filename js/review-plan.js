@@ -30,7 +30,16 @@
 
   function newPerDay(settings) {
     if (!settings || settings.newPerDay == null) return 10;
-    return Math.max(0, Math.min(50, Math.floor(+settings.newPerDay)));
+    var raw = +settings.newPerDay;
+    if (raw >= 999) return 999;
+    return Math.max(0, Math.min(50, Math.floor(raw)));
+  }
+
+  function newSource(settings) {
+    var s = settings && settings.newSource;
+    if (s === 'vocab' || s === 'cet4' || s === 'cet46') return s;
+    if (settings && settings.includeCet) return settings.cet6 ? 'cet46' : 'cet4';
+    return 'vocab';
   }
 
   function retention(settings) {
@@ -159,6 +168,7 @@
     var list = Array.isArray(vocab) ? vocab : [];
     var cap = limit(settings);
     var newCap = newPerDay(settings);
+    var src = newSource(settings);
     var done = used(list, date, daily);
     var introDone = introducedToday(list, date, daily);
     var newDone = Math.max(introDone.size, (daily && daily.date === date ? (+daily.newDone || 0) : 0));
@@ -190,15 +200,18 @@
 
     var dueCapLeft = Math.max(0, cap - dueDone);
     var selectedDue = selectDue(dueAll, dueCapLeft, date);
-    var newLeft = Math.max(0, newCap - newDone);
-    var introductions = unlearned.slice(0, newLeft);
-    var cetSlots = Math.max(0, newLeft - introductions.length);
+    var newCapLeft = newCap >= 999 ? unlearned.length : Math.max(0, newCap - newDone);
+    var introductions = unlearned.slice(0, newCapLeft);
+    var cetQuota = newCap >= 999 ? Math.max(0, 30 - newDone) : newCapLeft;
+    var cetSlots = src === 'vocab' ? 0 : Math.max(0, cetQuota - introductions.length);
+    var newScheduled = introductions.length + cetSlots;
     var items = selectedDue.concat(introductions);
     var st = stats(list, date);
 
     return {
       mode: mode(settings),
       retention: retention(settings),
+      newSource: src,
       limit: cap,
       newLimit: newCap,
       used: done.size,
@@ -211,7 +224,8 @@
       cetSlots: cetSlots,
       newSlots: cetSlots,
       newWords: introductions.length,
-      newLeft: newLeft,
+      newScheduled: newScheduled,
+      newLeft: newScheduled,
       dueSelected: selectedDue.length,
       totalDue: dueAll.length,
       backlog: Math.max(0, dueAll.length - selectedDue.length),
@@ -224,7 +238,7 @@
       due: dueAll.length,
       pending: Math.max(0, dueAll.length - selectedDue.length) + Math.max(0, unlearned.length - introductions.length),
       practiceWords: [],
-      remaining: Math.max(0, dueCapLeft + newLeft)
+      remaining: Math.max(0, dueCapLeft + newScheduled)
     };
   }
 
@@ -314,6 +328,7 @@
     mode: mode,
     limit: limit,
     newPerDay: newPerDay,
+    newSource: newSource,
     retention: retention,
     dueDate: dueDate,
     used: used,

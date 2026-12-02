@@ -46,29 +46,36 @@ function app(seed = {}, raw = {}) {
 let count = 0;
 function test(name, fn) { fn(); count++; console.log('PASS ' + name); }
 
-test('Policy 8 defaults and clean migration from legacy Policy 6/7 settings', () => {
+test('Policy 9 defaults to vocab-only newSource and migrates legacy Policy 6/7/8 settings cleanly', () => {
   const fresh = app();
-  assert.equal(fresh.ER.settings.reviewPolicy, 8);
+  assert.equal(fresh.ER.settings.reviewPolicy, 9);
   assert.equal(fresh.ER.settings.newPerDay, 10);
+  assert.equal(fresh.ER.settings.newSource, 'vocab');
   assert.equal(fresh.ER.settings.reviewMode, 'adaptive');
   assert.equal(fresh.ER.settings.reviewLimit, 40);
   assert.equal(fresh.ER.settings.retention, 0.9);
 
-  // Legacy policy 7 user with forced newPerDay=3 gets upgraded cleanly to adaptive + 10 new/day
+  // Legacy policy 7 user with forced newPerDay=3 gets upgraded cleanly to adaptive + vocab-only + 10 new/day
   const fromV7 = app({ er_settings: { reviewPolicy: 7, reviewMode: 'dictation', reviewLimit: 30, newPerDay: 3 } });
-  assert.equal(fromV7.ER.settings.reviewPolicy, 8);
+  assert.equal(fromV7.ER.settings.reviewPolicy, 9);
   assert.equal(fromV7.ER.settings.reviewMode, 'adaptive');
+  assert.equal(fromV7.ER.settings.newSource, 'vocab');
   assert.equal(fromV7.ER.settings.newPerDay, 10);
 
-  // User who explicitly chose newPerDay=0 keeps 0
-  const zeroNew = app({ er_settings: { reviewPolicy: 7, newPerDay: 0, reviewMode: 'dictation' } });
-  assert.equal(zeroNew.ER.settings.newPerDay, 0);
+  // Policy 8 user who previously set newPerDay=0 to block CET gets migrated to vocab-only + 10 new/day while keeping mode/limit
+  const fromV8Zero = app({ er_settings: { reviewPolicy: 8, reviewMode: 'recall', reviewLimit: 0, retention: 0.9, newPerDay: 0 } });
+  assert.equal(fromV8Zero.ER.settings.reviewPolicy, 9);
+  assert.equal(fromV8Zero.ER.settings.reviewMode, 'recall');
+  assert.equal(fromV8Zero.ER.settings.reviewLimit, 0);
+  assert.equal(fromV8Zero.ER.settings.newSource, 'vocab');
+  assert.equal(fromV8Zero.ER.settings.newPerDay, 10);
 
-  // Explicit Policy 8 settings are never overwritten
-  const explicit = app({ er_settings: { reviewPolicy: 8, reviewMode: 'context', reviewLimit: 60, newPerDay: 15, retention: 0.85 } });
+  // Explicit Policy 9 settings (including newPerDay=0 or opt-in cet4) are never overwritten
+  const explicit = app({ er_settings: { reviewPolicy: 9, reviewMode: 'context', reviewLimit: 60, newPerDay: 0, newSource: 'vocab', retention: 0.85 } });
   assert.equal(explicit.ER.settings.reviewMode, 'context');
   assert.equal(explicit.ER.settings.reviewLimit, 60);
-  assert.equal(explicit.ER.settings.newPerDay, 15);
+  assert.equal(explicit.ER.settings.newPerDay, 0);
+  assert.equal(explicit.ER.settings.newSource, 'vocab');
   assert.equal(explicit.ER.settings.retention, 0.85);
 });
 

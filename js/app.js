@@ -48,15 +48,20 @@ var today = ER.today = function(){ return fakeToday || realToday(); };
 ER.setToday = function(d){ fakeToday = d && SRS.isYmd(d) ? d : null; updateBadge(); };
 
 /* ========== 设置 ========== */
-var settings = ER.settings = Object.assign({accent:'en-US',auto:false,size:'20',email:'',text:'',newPerDay:10,cet6:false,reviewMode:'adaptive',reviewLimit:40,retention:.9}, lsGet('er_settings',{}));
-if((+settings.reviewPolicy||0)<8){
+var settings = ER.settings = Object.assign({accent:'en-US',auto:false,size:'20',email:'',text:'',newPerDay:10,newSource:'vocab',cet6:false,reviewMode:'adaptive',reviewLimit:40,retention:.9}, lsGet('er_settings',{}));
+if((+settings.reviewPolicy||0)<9){
   var prevPolicy=+settings.reviewPolicy||0;
-  settings.reviewPolicy=8;
-  settings.reviewMode='adaptive';
-  settings.reviewLimit=40;
-  settings.retention=.9;
-  if(prevPolicy>=6 && prevPolicy<8 && +settings.newPerDay===3) settings.newPerDay=10;
-  else if(settings.newPerDay==null) settings.newPerDay=10;
+  settings.reviewPolicy=9;
+  if(prevPolicy<8){
+    settings.reviewMode='adaptive';
+    settings.reviewLimit=40;
+    settings.retention=.9;
+    if(prevPolicy>=6 && +settings.newPerDay===3) settings.newPerDay=10;
+    else if(settings.newPerDay==null) settings.newPerDay=10;
+  }
+  if(!settings.newSource) settings.newSource='vocab';
+  if(prevPolicy<=8 && +settings.newPerDay===0) settings.newPerDay=10;
+  if(settings.newPerDay==null) settings.newPerDay=10;
   lsSet('er_settings',settings,true);lsSet('er_settings_at',Date.now(),true);
 }
 function settingsSig(){ var o=Object.assign({},settings); delete o.text; return JSON.stringify(o); }
@@ -522,7 +527,7 @@ function renderVocab(){
   if(q) list=list.filter(function(v){return v.word.toLowerCase().indexOf(q)>=0||(v.zh||'').indexOf(q)>=0||(v.note||'').toLowerCase().indexOf(q)>=0;});
   if(!list.length){
     var bk=!vocab.length&&ER.autoBackups()[0];
-    $('vocabList').innerHTML='<p class="muted" style="text-align:center;margin:30px 0">'+(vocab.length?'没有匹配的词条':'生词本还是空的。<br>在阅读时查词或收藏短语，点击「加入生词本」即可；复习页每天也会按遗忘曲线带你学习四六级词。')+'</p>'+
+    $('vocabList').innerHTML='<p class="muted" style="text-align:center;margin:30px 0">'+(vocab.length?'没有匹配的词条':'生词本还是空的。<br>在阅读时查词或收藏短语，点击「加入生词本」即可进入每日科学复习。')+'</p>'+
       (bk?'<div class="restore-box" id="restoreBox"><p>发现本机的自动备份：<b>'+bk.n+'</b> 条'+(bk.at?'（保存于 '+esc(new Date(bk.at).toLocaleString('zh-CN'))+'）':'')+'</p><button class="primary" id="btnRestoreAuto">♻️ 从自动备份恢复</button></div>':'');
     var rb=$('btnRestoreAuto'); if(rb) rb.onclick=function(){ var n=ER.restoreAutoBackup(); toast('已从自动备份恢复，生词本现有 '+n+' 条'); renderVocab(); if(ER.views.review.refresh) ER.views.review.refresh(); };
     return;

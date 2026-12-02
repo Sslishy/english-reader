@@ -56,12 +56,39 @@ test('14-day multi-day simulation proves words spread out instead of repeating e
   }
 });
 
-test('reading/manual saved new words take priority over CET auto-new slots', () => {
+test('default vocab-only newSource never auto-adds CET words and only teaches saved unlearned words', () => {
   const saved = [
     { word: 'remnant', type: 'word', source: 'reading', srs: SRS.init(day) },
     { word: 'ice sheet', type: 'phrase', source: 'reading', srs: SRS.init(day) }
   ];
   const p = P.plan(saved, day, settings, {});
+  assert.equal(p.newSource, 'vocab');
+  assert.equal(p.introductions.length, 2);
+  assert.equal(p.cetSlots, 0);
+  assert.equal(p.newScheduled, 2);
+  assert.equal(p.scheduled, 2);
+
+  // Even when vocab book has 0 unlearned words, vocab-only mode never injects CET slots
+  const learnedOnly = [makeLearned('known1', '2026-12-10')];
+  const pEmpty = P.plan(learnedOnly, day, settings, {});
+  assert.equal(pEmpty.cetSlots, 0);
+  assert.equal(pEmpty.newScheduled, 0);
+  assert.equal(pEmpty.scheduled, 0);
+
+  // Unlimited newPerDay (999) schedules all unlearned words from the vocab book
+  const manySaved = Array.from({ length: 18 }, (_, i) => ({ word: 'u' + i, type: 'word', source: 'reading', srs: SRS.init(day) }));
+  const pAll = P.plan(manySaved, day, { reviewLimit: 40, newPerDay: 999, newSource: 'vocab' }, {});
+  assert.equal(pAll.introductions.length, 18);
+  assert.equal(pAll.cetSlots, 0);
+});
+
+test('optional CET newSource fills remaining slots after saved reading/manual new words', () => {
+  const saved = [
+    { word: 'remnant', type: 'word', source: 'reading', srs: SRS.init(day) },
+    { word: 'ice sheet', type: 'phrase', source: 'reading', srs: SRS.init(day) }
+  ];
+  const p = P.plan(saved, day, Object.assign({}, settings, { newSource: 'cet4' }), {});
+  assert.equal(p.newSource, 'cet4');
   assert.equal(p.introductions.length, 2);
   assert.equal(p.cetSlots, 8);
   assert.equal(p.newLeft, 10);
@@ -72,12 +99,16 @@ test('backlog selection caps daily due load and mixes rescue + oldest overdue it
     const v = makeLearned('due' + String(i).padStart(2, '0'), SRS.addDays(day, -i));
     return v;
   });
-  const p = P.plan(words, day, { reviewLimit: 20, newPerDay: 5 }, {});
+  const p = P.plan(words, day, { reviewLimit: 20, newPerDay: 5, newSource: 'cet4' }, {});
   assert.equal(p.dueSelected, 20);
   assert.equal(p.backlog, 40);
   assert.equal(p.totalDue, 60);
   assert.equal(p.cetSlots, 5);
   assert.equal(new Set(p.dueItems.map(v => v.word)).size, 20);
+
+  const pVocabOnly = P.plan(words, day, { reviewLimit: 20, newPerDay: 5 }, {});
+  assert.equal(pVocabOnly.cetSlots, 0);
+  assert.equal(pVocabOnly.scheduled, 20);
 });
 
 test('spreadBacklog smoothly distributes excess overdue cards across future days without resetting stability', () => {

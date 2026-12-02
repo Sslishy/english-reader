@@ -77,8 +77,9 @@
     return /[a-z]/.test(w);
   }
   function loadLists() {
-    var need = ['cet4']; if (ER.settings.cet6) need.push('cet6');
-    return Promise.all(need.map(function (l) { return ER.loadCet(l).then(function (x) { cetLists[l] = x; }); }));
+    var src = ReviewPlan.newSource(ER.settings);
+    var need = ['cet4']; if (src === 'cet46' || ER.settings.cet6) need.push('cet6');
+    return Promise.all(need.map(function (l) { return ER.loadCet(l).then(function (x) { cetLists[l] = x; }).catch(function () {}); }));
   }
   function orderedPool(list, seenMap, used) {
     return (list || []).filter(function (x) {
@@ -91,12 +92,13 @@
       return a.word.toLowerCase().localeCompare(b.word.toLowerCase());
     });
   }
-  function pickNew(n) {
-    if (n <= 0) return [];
+  function pickNew(n, forceCet) {
+    var src = ReviewPlan.newSource(ER.settings);
+    if (n <= 0 || (!forceCet && src === 'vocab')) return [];
     var s = seen(), out = [], used = {};
     ER.getVocab().forEach(function (v) { used[v.word.toLowerCase()] = 1; });
     var pools = [orderedPool(cetLists.cet4, s, used)];
-    if (ER.settings.cet6 && cetLists.cet6) pools.push(orderedPool(cetLists.cet6, s, used));
+    if ((src === 'cet46' || (forceCet && ER.settings.cet6)) && cetLists.cet6) pools.push(orderedPool(cetLists.cet6, s, used));
     var idx = pools.map(function () { return 0; }), k = 0, guard = 0;
     while (out.length < n && guard < 20000) {
       guard++;
@@ -114,7 +116,7 @@
   }
   ER.cetHash = cetHash;
   ER.cetEligible = cetEligible;
-  ER.pickNewCet = function (n) { return loadLists().then(function () { return pickNew(n); }); };
+  ER.pickNewCet = function (n) { return loadLists().then(function () { return pickNew(n, true); }); };
 
   var exCache = {};
   function loadExamples(level) {
@@ -387,10 +389,22 @@
       '<button type="button" id="btnScienceGuide" class="ghost-btn">🧠 记忆科学原理</button></div>';
     if (msg) h += msg;
 
-    var savedNewCount = p.introductions.filter(function (x) { return x.source === 'reading' || x.source === 'manual'; }).length;
+    var savedNewCount = p.introductions.length;
+    var unlearnedLater = Math.max(0, p.unlearned - savedNewCount);
+    var newSub = '';
+    if (p.newSource === 'vocab') {
+      if (savedNewCount && unlearnedLater) newSub = '来自生词本（另有 ' + unlearnedLater + ' 词待后续初学）';
+      else if (savedNewCount) newSub = '全部来自你的生词本';
+      else if (p.unlearned > 0 && p.newLimit === 0) newSub = '生词本有 ' + p.unlearned + ' 词待初学（已暂停新词）';
+      else newSub = '仅从生词本选词 · 暂无待初学新词';
+    } else {
+      if (savedNewCount && p.cetSlots) newSub = '含 ' + savedNewCount + ' 个生词本 + ' + p.cetSlots + ' 个' + (p.newSource === 'cet46' ? '四六级' : '四级');
+      else if (savedNewCount) newSub = '含 ' + savedNewCount + ' 个你的生词本收藏';
+      else newSub = p.newSource === 'cet46' ? '来自四六级词库' : '来自四级词库';
+    }
     h += '<div class="kpi-grid">' +
       '<div class="kpi is-due"><b id="statDue">' + p.dueSelected + '</b><span>今日到期复习</span><small>' + (p.backlog ? '另有 ' + p.backlog + ' 词待后续消化' : '未到期词不重复打扰') + '</small></div>' +
-      '<div class="kpi is-new"><b id="statNew">' + p.newLeft + '</b><span>今日新词/短语</span><small>' + (savedNewCount ? '含 ' + savedNewCount + ' 个你的阅读收藏' : (p.newWords ? '含 ' + p.newWords + ' 个待初学词' : '来自四六级词库')) + '</small></div>' +
+      '<div class="kpi is-new"><b id="statNew">' + p.newScheduled + '</b><span>今日新词/短语</span><small>' + newSub + '</small></div>' +
       '<div class="kpi is-done"><b id="statTodayDone">' + p.used + '</b><span>今日已完成</span><small>词库共 ' + v.length + ' 词（短语 ' + st.phrases + '）</small></div>' +
       '</div>';
 
@@ -420,9 +434,13 @@
       '<option value="0.9"' + (curRet === 0.9 ? ' selected' : '') + '>90% · 科学均衡（推荐）</option>' +
       '<option value="0.92"' + (curRet === 0.92 ? ' selected' : '') + '>92% · 考前冲刺</option>' +
       '</select></label>' +
-      '<label>每日新词 <select id="optNewPer">' + [0, 5, 10, 15, 20, 30].map(function (n) { return '<option value="' + n + '"' + (p.newLimit === n ? ' selected' : '') + '>' + n + ' 词</option>'; }).join('') + '</select></label>' +
+      '<label>每日新词 <select id="optNewPer">' + [0, 5, 10, 15, 20, 30, 999].map(function (n) { return '<option value="' + n + '"' + (p.newLimit === n ? ' selected' : '') + '>' + (n === 999 ? '不限' : n + ' 词') + '</option>'; }).join('') + '</select></label>' +
+      '<label>新词来源 <select id="optNewSource">' +
+      '<option value="vocab"' + (p.newSource === 'vocab' ? ' selected' : '') + '>仅生词本（推荐）</option>' +
+      '<option value="cet4"' + (p.newSource === 'cet4' ? ' selected' : '') + '>生词本 + 四级词库</option>' +
+      '<option value="cet46"' + (p.newSource === 'cet46' ? ' selected' : '') + '>生词本 + 四六级词库</option>' +
+      '</select></label>' +
       '<label>复习上限 <select id="optReviewLimit">' + [15, 25, 40, 60, 80, 100, 0].map(function (n) { return '<option value="' + n + '"' + (curLimit === n ? ' selected' : '') + '>' + (n === 0 ? '不限' : n + ' 词') + '</option>'; }).join('') + '</select></label>' +
-      '<label class="opt"><input type="checkbox" id="optCet6"' + (ER.settings.cet6 ? ' checked' : '') + '> 含六级</label>' +
       '</div>';
 
     h += '<div id="scienceGuideBox" class="science-drawer" hidden>' + scienceGuideHtml() + '</div>';
@@ -491,8 +509,8 @@
     $('optReviewMode').onchange = function () { ER.settings.reviewMode = this.value; ER.saveSettings(); clearSession(); renderHome(); };
     $('optRetention').onchange = function () { ER.settings.retention = +this.value; ER.saveSettings(); renderHome(); };
     $('optNewPer').onchange = function () { ER.settings.newPerDay = +this.value; ER.saveSettings(); clearSession(); ER.updateBadge(); renderHome(); };
+    $('optNewSource').onchange = function () { ER.settings.newSource = this.value; ER.settings.cet6 = this.value === 'cet46'; ER.saveSettings(); clearSession(); ER.updateBadge(); renderHome(); };
     $('optReviewLimit').onchange = function () { ER.settings.reviewLimit = +this.value; ER.saveSettings(); clearSession(); ER.updateBadge(); renderHome(); };
-    $('optCet6').onchange = function () { ER.settings.cet6 = this.checked; ER.saveSettings(); };
 
     box.querySelectorAll('[data-extra]').forEach(function (btn) {
       btn.onclick = function () { startExtraSession(btn.dataset.extra); };
@@ -553,7 +571,7 @@
     box.innerHTML = '<div class="card"><p class="muted"><span class="spinner"></span>正在按遗忘曲线编排今日队列…</p></div>';
     Promise.all([loadLists(), ensureExamples(), loadContextArticles()]).then(function () {
       var t = today(), p = ReviewPlan.plan(ER.getVocab(), t, ER.settings, daily());
-      var cetNew = pickNew(p.cetSlots).map(function (x) { return { word: x.word, cet: x }; });
+      var cetNew = p.cetSlots > 0 ? pickNew(p.cetSlots).map(function (x) { return { word: x.word, cet: x }; }) : [];
       var savedNew = p.introductions.map(function (v) { return { word: v.word, cet: null }; });
       var newEntries = savedNew.concat(cetNew);
       var q = buildSpacedQueue(p.dueItems, newEntries, false);
