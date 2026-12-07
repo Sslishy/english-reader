@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-07",
+  "title": "UK Data Centre Plan Faces Legal Challenge Over Carbon Emissions",
+  "title_zh": "英国大型数据中心规划因碳排放评估缺失遭法律挑战",
+  "source_name": "The Guardian — Bedfordshire datacentre plan faces legal challenge over carbon emissions",
+  "source_url": "https://www.theguardian.com/uk-news/2026/dec/06/bedfordshire-datacentre-legal-challenge-co2-use",
+  "level": "B1–B2 · 雅思 5.5–6.5",
+  "summary_zh": "据《卫报》2026年12月6日报道，位于英国贝德福德郡霍顿里吉斯、预计由亚马逊使用的大型数据中心规划正面临司法审查挑战。科技公益组织Foxglove与当地居民指出，地方议会在批准项目前未开展正式环境影响评估，而该项目每年或排放高达11.7万吨二氧化碳并消耗相当于约克及北约克郡总人口的电量。随着人工智能算力需求飙升，数据中心对电网和全球碳预算的压力正引发越来越多争议。",
+  "paragraphs": [
+    "Plans to build a massive data centre in Bedfordshire, England, are facing a legal challenge over their potential impact on Britain's climate targets. In October 2026, Central Bedfordshire Council approved construction of the facility near the M1 motorway in Houghton Regis. According to planning documents, the site is expected to be used by Amazon to expand its cloud computing services. However, a technology charity called Foxglove and local campaigners are now seeking a judicial review of the approval. They argue that the council made a serious legal mistake by failing to conduct a formal environmental impact assessment before granting permission for a project of such enormous scale.",
+    "According to estimates from Foxglove, the proposed complex could generate up to 117,000 tonnes of carbon dioxide every year. The charity warns that the facility alone could consume roughly as much electricity as the entire population of York and North Yorkshire. Under Britain's national carbon budget, emissions from commercial services—including data centres—can grow by only seven terawatt-hours between now and 2032. Foxglove calculates that the Houghton Regis site would take up about 13 percent of that total allowance. Rosa Curling, a co-executive director at Foxglove, criticized the council's decision, saying it was unreasonable to allow a project to use a city-sized amount of power without studying the wider consequences.",
+    "People living near the planned site have also raised strong objections during the approval process. Blueprints show two 20-metre-high buildings, an electrical substation, internal roads, and parking areas on open land close to a public park and a supermarket. The local parish council warned that these oversized structures would dominate the rural landscape and clash with the character of nearby housing areas. In addition, residents expressed concern that continuous noise from cooling fans and backup generators would travel across open fields on the wind and disturb their homes. Critics say the proposal fails to balance rapid digital growth with community welfare and sustainable development.",
+    "In response, Central Bedfordshire Council said it disagrees with Foxglove's claims and intends to defend its decision in court if legal proceedings begin. Meanwhile, Colliers Properties LLC, the firm managing the planning application, maintains that the project will take meaningful steps to reduce its carbon footprint. A website for the development states that the operator plans to purchase enough clean electricity from large-scale renewable energy projects across the United Kingdom to match the power used on site. Those supplies would be supported by 140 solar panels installed on the buildings themselves, although critics argue this measure does not remove the need for an official assessment.",
+    "The dispute in Bedfordshire reflects growing national and global anxiety over the environmental cost of artificial intelligence. Across the United Kingdom, campaign groups have formed protests against several planned facilities, arguing that AI infrastructure must serve the public interest rather than overwhelm local power grids. Globally, the challenge appears equally urgent. Just last month, the International Energy Agency warned that worldwide carbon emissions from data centres could rise by 70 percent within the next four years, largely because major economies such as the United States and China are relying heavily on fossil fuels to power their expanding AI industries. Whether local councils can keep pace with this rapid expansion remains an open question."
+  ],
+  "paragraphs_zh": [
+    "在英格兰贝德福德郡建设一座大型数据中心的计划，因可能冲击英国的气候目标而正面临法律挑战。2026年10月，中贝德福德郡议会批准在霍顿里吉斯M1高速公路附近动工建设该设施。规划文件显示，该场地预计将由亚马逊用于拓展其云计算服务。然而，名为Foxglove的科技公益组织与当地抗议者目前正就该项批准申请司法审查。他们认为，地方议会在为如此庞大规模的项目发放许可前，未能开展正式的环境影响评估，犯下了严重的法律错误。",
+    "根据Foxglove的估算，这一拟建综合体每年可能产生高达11.7万吨二氧化碳。该组织警告称，仅这一座设施的耗电量就可能大致相当于约克市与北约克郡全部人口的用电量。按照英国国家碳预算，从现在到2032年，包括数据中心在内的商业服务领域排放增量只能控制在7太瓦时以内。Foxglove计算得出，霍顿里吉斯项目将独自占去这一总额度的约13%。Foxglove联席执行主任罗莎·柯林批评了议会的决定，表示允许一个项目消耗相当于整座城市的电力却不研究其更广泛后果，是极不合理的。",
+    "规划场地附近的居民在审批过程中也提出了强烈反对。设计蓝图显示，该项目将在紧邻一座公共公园和一家超市的空地上建造两栋20米高的建筑、一座变电站、内部道路和停车场。当地教区议会警告称，这些体量过大的建筑将占据乡村景观的主导地位，并与周边住宅区的风貌格格不入。此外，居民们还担心，冷却风扇和备用发电机发出的持续噪音会随风穿过开阔田野，干扰他们的日常生活。批评人士指出，该方案未能在数字产业快速增长与社区福祉及可持续发展之间取得平衡。",
+    "对此，中贝德福德郡议会回应称，不认同Foxglove的指控，并打算在法律诉讼启动后于法庭上捍卫自己的决定。与此同时，负责管理该规划申请的高力物业有限公司坚称，项目将采取切实措施来减少碳足迹。该开发项目的官方网站表示，运营商计划从英国各地的大型可再生能源项目中采购足额清洁电力，以匹配现场的用电量。这些电力供应还将得到建筑本身安装的140块太阳能电池板的补充，不过批评者认为，这一举措并不能免除开展官方评估的必要。",
+    "贝德福德郡的这场争议折射出英国乃至全球对人工智能环境代价日益加深的担忧。在英国各地，抗议团体已针对多个拟建数据中心发起抗议活动，主张人工智能基础设施应当服务于公共利益，而非压垮地方电网。从全球来看，这一挑战同样迫切。就在上个月，国际能源署发出警告，未来四年内全球数据中心的碳排放量可能上升70%，主要原因在于美国和中国等主要经济体正严重依赖化石燃料来驱动不断扩张的人工智能产业。地方议会能否跟上这一高速扩张的步伐，仍是一个悬而未决的问题。"
+  ],
+  "key_words": [
+    {
+      "word": "facility",
+      "phonetic": "/fəˈsɪləti/",
+      "meaning_zh": "n. 设施；场所"
+    },
+    {
+      "word": "permission",
+      "phonetic": "/pəˈmɪʃn/",
+      "meaning_zh": "n. 许可；批准"
+    },
+    {
+      "word": "assessment",
+      "phonetic": "/əˈsesmənt/",
+      "meaning_zh": "n. 评估；评价"
+    },
+    {
+      "word": "consume",
+      "phonetic": "/kənˈsjuːm/",
+      "meaning_zh": "v. 消耗；耗费"
+    },
+    {
+      "word": "allowance",
+      "phonetic": "/əˈlaʊəns/",
+      "meaning_zh": "n. 限额；配额"
+    },
+    {
+      "word": "dominate",
+      "phonetic": "/ˈdɒmɪneɪt/",
+      "meaning_zh": "v. 支配；占据主导"
+    },
+    {
+      "word": "sustainable",
+      "phonetic": "/səˈsteɪnəbl/",
+      "meaning_zh": "adj. 可持续的"
+    },
+    {
+      "word": "renewable",
+      "phonetic": "/rɪˈnjuːəbl/",
+      "meaning_zh": "adj. 可再生的"
+    },
+    {
+      "word": "infrastructure",
+      "phonetic": "/ˈɪnfrəstrʌktʃə(r)/",
+      "meaning_zh": "n. 基础设施"
+    },
+    {
+      "word": "urgent",
+      "phonetic": "/ˈɜːdʒənt/",
+      "meaning_zh": "adj. 紧迫的；紧急的"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "legal challenge",
+      "meaning_zh": "法律挑战"
+    },
+    {
+      "text": "climate targets",
+      "meaning_zh": "气候目标"
+    },
+    {
+      "text": "cloud computing",
+      "meaning_zh": "云计算"
+    },
+    {
+      "text": "judicial review",
+      "meaning_zh": "司法审查"
+    },
+    {
+      "text": "environmental impact assessment",
+      "meaning_zh": "环境影响评估"
+    },
+    {
+      "text": "carbon dioxide",
+      "meaning_zh": "二氧化碳"
+    },
+    {
+      "text": "carbon budget",
+      "meaning_zh": "碳预算"
+    },
+    {
+      "text": "commercial services",
+      "meaning_zh": "商业服务"
+    },
+    {
+      "text": "entire population",
+      "meaning_zh": "全部人口"
+    },
+    {
+      "text": "rural landscape",
+      "meaning_zh": "乡村景观；乡村风貌"
+    },
+    {
+      "text": "backup generators",
+      "meaning_zh": "备用发电机"
+    },
+    {
+      "text": "sustainable development",
+      "meaning_zh": "可持续发展"
+    },
+    {
+      "text": "legal proceedings",
+      "meaning_zh": "法律诉讼"
+    },
+    {
+      "text": "carbon footprint",
+      "meaning_zh": "碳足迹"
+    },
+    {
+      "text": "renewable energy",
+      "meaning_zh": "可再生能源"
+    },
+    {
+      "text": "solar panels",
+      "meaning_zh": "太阳能电池板"
+    },
+    {
+      "text": "artificial intelligence",
+      "meaning_zh": "人工智能"
+    },
+    {
+      "text": "public interest",
+      "meaning_zh": "公共利益"
+    },
+    {
+      "text": "power grids",
+      "meaning_zh": "电网"
+    },
+    {
+      "text": "fossil fuels",
+      "meaning_zh": "化石燃料"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "main",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "A legal challenge against a planned UK data centre over its carbon and energy impact.",
+        "How Amazon built the first fully solar-powered data centre in northern England.",
+        "Why Central Bedfordshire Council banned all new commercial construction until 2032.",
+        "A new International Energy Agency law that shuts down fossil-fuel power plants."
+      ],
+      "answer": 0,
+      "explanation": "文章主要围绕英国贝德福德郡一座大型数据中心规划面临司法审查展开，重点介绍其碳排放与耗电争议、当地居民担忧以及全球人工智能扩张带来的能源压力。",
+      "evidence": [
+        {
+          "paragraph": 0,
+          "quote": "Plans to build a massive data centre in Bedfordshire, England, are facing a legal challenge over their potential impact on Britain's climate targets."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "detail",
+      "prompt": "According to Foxglove, how would the Houghton Regis facility affect the UK's commercial carbon allowance by 2032?",
+      "options": [
+        "It would reduce commercial electricity demand by seven terawatt-hours.",
+        "It would use up roughly 13 percent of the permitted growth in commercial emissions.",
+        "It would force York and North Yorkshire to close their local substations.",
+        "It would generate 70 percent of Britain's total renewable electricity."
+      ],
+      "answer": 1,
+      "explanation": "第二段明确指出，按照英国国家碳预算，2032年前商业服务领域排放增量上限为7太瓦时，而Foxglove测算霍顿里吉斯项目将占去这一总额度的约13%。",
+      "evidence": [
+        {
+          "paragraph": 1,
+          "quote": "Under Britain's national carbon budget, emissions from commercial services—including data centres—can grow by only seven terawatt-hours between now and 2032. Foxglove calculates that the Houghton Regis site would take up about 13 percent of that total allowance."
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "inference",
+      "prompt": "What can be inferred from the final paragraph about the growth of artificial intelligence?",
+      "options": [
+        "AI data centres have already stopped using electricity from fossil fuels.",
+        "Public protests have forced the United States and China to cancel their AI projects.",
+        "The rapid rise of AI is placing mounting pressure on both local grids and global climate goals.",
+        "Local councils across Britain now agree that environmental reviews are unnecessary."
+      ],
+      "answer": 2,
+      "explanation": "最后一段提到英国多地担忧人工智能基础设施会压垮地方电网，同时国际能源署警告中美等主要经济体依赖化石燃料驱动AI产业，导致全球数据中心碳排放在四年内可能上升70%。由此可推断，人工智能的快速扩张正给地方电网和全球气候目标带来越来越大的压力。",
+      "evidence": [
+        {
+          "paragraph": 4,
+          "quote": "Just last month, the International Energy Agency warned that worldwide carbon emissions from data centres could rise by 70 percent within the next four years, largely because major economies such as the United States and China are relying heavily on fossil fuels to power their expanding AI industries."
+        }
+      ]
+    }
+  ]
+}
