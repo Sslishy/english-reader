@@ -180,4 +180,25 @@ test('Daily admissions merge cleanly across devices', () => {
   assert.equal(d.newDone, 2);
 });
 
+test('Gist sync JSON imports directly via applyBackup and fresh browsers preserve remote settings', () => {
+  const fresh = app();
+  assert.equal(fresh.stored.get('er_settings_at'), undefined);
+  const gist = {
+    app: 'english-reader', format: 1, settingsAt: 1700000000000,
+    vocab: [{ word: 'resilient', zh: '有韧性的', source: 'reading', date: '2026-12-01', srs: { added: '2026-12-01' } }],
+    cetSeen: { resilient: 'learn' },
+    daily: { date: '2026-12-01', newDone: 2, reviewWords: ['resilient'], introducedWords: ['resilient'] },
+    settings: { accent: 'en-GB', newPerDay: 999, reviewLimit: 0, reviewPolicy: 9 }
+  };
+  assert.equal(fresh.ER.applyBackup(clone(gist), 'merge'), 1);
+  assert.equal(fresh.ER.findWord('resilient').zh, '有韧性的');
+  assert.equal(fresh.ER.settings.accent, 'en-GB');
+  assert.equal(fresh.ER.settings.newPerDay, 999);
+
+  const freshSync = app();
+  freshSync.ER.mergeRemoteState(clone(gist));
+  assert.equal(freshSync.ER.settings.accent, 'en-GB');
+  assert.equal(freshSync.ER.settings.newPerDay, 999);
+});
+
 console.log(`${count} storage integration tests passed.`);

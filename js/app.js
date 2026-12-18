@@ -48,6 +48,7 @@ var today = ER.today = function(){ return fakeToday || realToday(); };
 ER.setToday = function(d){ fakeToday = d && SRS.isYmd(d) ? d : null; updateBadge(); };
 
 /* ========== 设置 ========== */
+var hadStoredSettings = lsRaw('er_settings') != null;
 var settings = ER.settings = Object.assign({accent:'en-US',auto:false,size:'20',email:'',text:'',newPerDay:10,newSource:'vocab',cet6:false,reviewMode:'adaptive',reviewLimit:40,retention:.9}, lsGet('er_settings',{}));
 if((+settings.reviewPolicy||0)<9){
   var prevPolicy=+settings.reviewPolicy||0;
@@ -62,7 +63,8 @@ if((+settings.reviewPolicy||0)<9){
   if(!settings.newSource) settings.newSource='vocab';
   if(prevPolicy<=8 && +settings.newPerDay===0) settings.newPerDay=10;
   if(settings.newPerDay==null) settings.newPerDay=10;
-  lsSet('er_settings',settings,true);lsSet('er_settings_at',Date.now(),true);
+  lsSet('er_settings',settings,true);
+  if(hadStoredSettings) lsSet('er_settings_at',Date.now(),true);
 }
 function settingsSig(){ var o=Object.assign({},settings); delete o.text; return JSON.stringify(o); }
 var lastSettingsSig = settingsSig();
@@ -632,19 +634,21 @@ ER.buildBackup = function(){
     data:{vocab:vocab, cetSeen:lsGet('er_cet_seen',{}), daily:lsGet('er_daily',{}), settings:s, translations:ER.getTranslations?ER.getTranslations():{}, learning:ER.getLearningState?ER.getLearningState():{}}};
 };
 ER.applyBackup = function(b, mode){
-  if(!b||b.app!=='english-reader'||!b.data||!Array.isArray(b.data.vocab)) throw new Error('不是有效的备份文件');
+  var d = b && b.app==='english-reader' ? (b.data && Array.isArray(b.data.vocab) ? b.data : (Array.isArray(b.vocab) ? b : null)) : null;
+  if(!d) throw new Error('不是有效的备份文件');
   var t=today();
-  var inc=b.data.vocab.filter(function(v){return v&&typeof v.word==='string'&&v.word;}).map(function(v){v.srs=SRS.normalize(v.srs,t);if(!v.source)v.source='reading';return fixType(v);});
+  var inc=d.vocab.filter(function(v){return v&&typeof v.word==='string'&&v.word;}).map(function(v){v.srs=SRS.normalize(v.srs,t);if(!v.source)v.source='reading';return fixType(v);});
   var seen=lsGet('er_cet_seen',{}), applyOpt=null;
   if(mode==='replace'){
     var keep={}, now=Date.now(), tbr={}; inc.forEach(function(v){ keep[keyOf(v.word)]=1; v.updatedAt=now; });
     vocab.forEach(function(v){ var k=keyOf(v.word); if(!keep[k]) tbr[k]=now; });
     var tb0=getTombs(); Object.keys(keep).forEach(function(k){ delete tb0[k]; }); lsSet(TKEY,tb0,true);
-    vocab=inc; allowEmptyOnce=true; lastRaw=lsRaw(VKEY); seen=b.data.cetSeen||{};
+    vocab=inc; allowEmptyOnce=true; lastRaw=lsRaw(VKEY); seen=d.cetSeen||{};
     applyOpt={tombs:tbr};
-    if(b.data.settings){ Object.assign(settings,b.data.settings); saveSettings(); applySettingsUI(); }
-    if(b.data.daily) lsSet('er_daily',b.data.daily);
+    if(d.settings){ Object.assign(settings,d.settings); saveSettings(); applySettingsUI(); }
+    if(d.daily) lsSet('er_daily',d.daily);
   } else {
+    var wasEmpty=!vocab.length;
     var map={}; vocab.forEach(function(v){map[keyOf(v.word)]=v;});
     inc.forEach(function(v){
       var k=keyOf(v.word), cur=map[k];
@@ -652,11 +656,13 @@ ER.applyBackup = function(b, mode){
       var newer = (v.srs.last||'') > (cur.srs.last||'') || ((v.srs.last||'')===(cur.srs.last||'') && (v.srs.reps||0)>(cur.srs.reps||0));
       if(newer){ var i=vocab.indexOf(cur); vocab[i]=v; map[k]=v; }
     });
-    Object.keys(b.data.cetSeen||{}).forEach(function(k){ if(!seen[k]) seen[k]=b.data.cetSeen[k]; });
+    Object.keys(d.cetSeen||{}).forEach(function(k){ if(!seen[k]) seen[k]=d.cetSeen[k]; });
+    if(wasEmpty && d.settings && !(+lsGet('er_settings_at',0)||0)){ Object.assign(settings,d.settings); saveSettings(); applySettingsUI(); }
+    if(wasEmpty && d.daily) lsSet('er_daily', mergeDaily(lsGet('er_daily',{}), d.daily));
   }
   lsSet('er_cet_seen',seen);
-  if(b.data.translations&&ER.mergeTranslations) ER.mergeTranslations(b.data.translations);
-  if(b.data.learning&&ER.mergeLearningState)ER.mergeLearningState(b.data.learning,mode==='replace');
+  if(d.translations&&ER.mergeTranslations) ER.mergeTranslations(d.translations);
+  if(d.learning&&ER.mergeLearningState)ER.mergeLearningState(d.learning,mode==='replace');
   saveVocab(applyOpt);
   return vocab.length;
 };
