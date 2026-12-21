@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-21",
+  "title": "AI Tool Could Spot Early Signs of Alzheimer's in Under a Minute",
+  "title_zh": "人工智能新工具或可在不到一分钟内识别阿尔茨海默病早期迹象",
+  "source_name": "ScienceDaily — AI could spot early signs of Alzheimer's in under a minute",
+  "source_url": "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",
+  "level": "B1–B2 · 雅思 5.5–6.5",
+  "summary_zh": "据《科学日报》（ScienceDaily）2026年12月报道，宾夕法尼亚州立大学研究人员开发出一套人工智能语音筛查框架，通过分析日常说话的文字记录，可在不到一分钟内捕捉与阿尔茨海默病相关的细微认知衰退信号。相比耗时且易受主观影响的传统纸质测试，这种可动态调整提问的“智能体AI”有望提前数年发现风险，并正准备在养老与记忆护理机构开展实际验证。",
+  "paragraphs": [
+    "More than seven million Americans aged 65 and older live with Alzheimer's disease, and catching the condition early remains one of medicine's greatest challenges. Now, researchers at Penn State have developed an artificial intelligence framework that can detect subtle warning signs of cognitive decline from everyday speech in under a minute. Led by engineering professor Hui Yang and doctoral researcher Kevin Mekulu, the work was published in two peer-reviewed journals and reported by ScienceDaily in December 2026. The team believes this fast, non-invasive tool could identify dementia risk years before standard exams, giving doctors and families valuable time to intervene early and slow severe symptoms.",
+    "Current screening methods struggle to keep pace with a growing aging population. Traditional paper-based tests usually require 10 to 15 minutes of staff time, can vary depending on who gives the exam, and often overlook minor changes in thinking. At the same time, the United States faces a severe shortage of specialists, with only about one geriatrician available for every 10,000 older patients. Senior care homes also experience frequent staff turnover, making routine checkups even harder to maintain. By turning brief conversations into objective data, the new speech-based method aims to offer an affordable screening option that clinics can use on a large scale.",
+    "Everyday conversation reveals far more about brain health than most people realize. Speaking requires the brain to coordinate memory, attention, language, and planning all at once, and early neurodegenerative disease can quietly disrupt these connected systems. Rather than relying on human judgment, the Penn State model studies speech transcripts for hidden clues, including which words people choose, how often they repeat ideas, how smoothly they speak, and how clearly they organize sentences. Because these measurements come from natural patient behavior, researchers can detect tiny shifts in brain function long before obvious memory loss begins to interfere with daily life.",
+    "To make testing even more accurate, the team is moving beyond static software toward \"agentic AI,\" a more flexible form of artificial intelligence. Instead of giving every patient the exact same fixed test, an AI agent can guide a conversation, adjust its questions in real time based on how a person responds, and combine language patterns with task performance. According to Mekulu, this approach can transform screening from a single snapshot into an evolving assessment that mirrors how memory changes over time. In the future, similar systems could also track eye movements, physical motion, and problem-solving habits between medical appointments to help adjust care plans.",
+    "Crucially, the researchers stress that artificial intelligence is meant to support health care workers rather than replace them. By reducing paperwork and highlighting meaningful trends, automated screening could help shift dementia care from reactive treatment to early prevention. The Penn State team is now partnering with communication scientists, a neuropsychologist, and fellow engineers—with backing from the U.S. National Science Foundation—to test whether the tool remains fair and reliable across diverse communities. Their next goal is to introduce these practical checks into assisted living and memory care facilities, bridging the gap between academic research and everyday clinical decisions."
+  ],
+  "paragraphs_zh": [
+    "美国有超过700万名65岁及以上的老人患有阿尔茨海默病，而尽早发现这种疾病依然是医学界最大的挑战之一。如今，宾夕法尼亚州立大学的研究人员开发出一套人工智能框架，能够在不到一分钟内从日常对话中检测出认知衰退的细微早期迹象。这项由工程学教授杨辉（Hui Yang）与博士研究员凯文·梅库卢（Kevin Mekulu）主导的研究已发表在两家同行评审期刊上，并由《科学日报》（ScienceDaily）于2026年12月报道。研究团队认为，这种快速、无创的工具能够比标准检查提前数年识别痴呆症风险，为医生和家庭争取宝贵的时间来及早干预并减缓严重症状。",
+    "现有的筛查方式难以跟上人口老龄化不断加快的步伐。传统的纸质测试通常需要占用工作人员10至15分钟的时间，结果可能因施测人员的不同而产生差异，而且往往会忽略思维上的细微变化。与此同时，美国正面临严重的专科医生短缺，大约每1万名老年患者才对应一名老年医学专家。养老院也普遍存在人员流动频繁的问题，使得常规检查更加难以坚持。通过将简短的对话转化为客观数据，这种基于语音的新方法旨在提供一种医疗机构可以大规模使用的低成本筛查方案。",
+    "日常交谈所反映的大脑健康信息远比大多数人意识到的要多。说话需要大脑同时协调记忆、注意力、语言和规划能力，而早期的神经退行性疾病会悄然扰乱这些相互关联的系统。宾夕法尼亚州立大学的模型并不依赖人工主观判断，而是分析语音文字记录中的隐蔽线索，包括人们选用的词汇、重复表达想法的频率、说话的流畅度以及组织句子的清晰度。由于这些测量指标源自患者的自然行为，研究人员早在明显的记忆力减退开始干扰日常生活之前，就能捕捉到脑功能的微小变化。",
+    "为了使检测更加准确，该团队正从静态软件迈向更为灵活的人工智能形式——“智能体AI”（agentic AI）。人工智能智能体不再对每位患者套用完全相同的固定测试，而是能够引导对话进程，根据受试者的回答实时调整提问，并将语言模式与任务表现结合起来。梅库卢表示，这种方法能把筛查从单次静态快照转变为动态演进的评估，从而更真实地反映记忆随时间推移的变化过程。未来，类似的系统还可以在两次就医预约之间追踪眼动、肢体动作和解决问题的习惯，协助医生调整护理方案。",
+    "尤为关键的是，研究人员强调，人工智能的定位是辅助医护人员，而非取而代之。通过减少文书工作并突出有意义的趋势，自动化筛查有助于推动痴呆症护理从被动治疗转向早期预防。目前，宾夕法尼亚州立大学团队正与传播学学者、一位神经心理学家及其他工程研究人员合作——并在美国国家科学基金会的支持下——测试该工具在不同人群和社区中是否依然保持公平与可靠。他们的下一个目标是将这些实用检测引入辅助生活社区和记忆护理机构，架起学术研究与日常临床决策之间的桥梁。"
+  ],
+  "key_words": [
+    {
+      "word": "subtle",
+      "phonetic": "/ˈsʌtl/",
+      "meaning_zh": "adj. 细微的；不易察觉的"
+    },
+    {
+      "word": "cognitive",
+      "phonetic": "/ˈkɒɡnətɪv/",
+      "meaning_zh": "adj. 认知的；感知的"
+    },
+    {
+      "word": "intervene",
+      "phonetic": "/ˌɪntəˈviːn/",
+      "meaning_zh": "v. 干预；介入"
+    },
+    {
+      "word": "shortage",
+      "phonetic": "/ˈʃɔːtɪdʒ/",
+      "meaning_zh": "n. 短缺；不足"
+    },
+    {
+      "word": "objective",
+      "phonetic": "/əbˈdʒektɪv/",
+      "meaning_zh": "adj. 客观的"
+    },
+    {
+      "word": "coordinate",
+      "phonetic": "/kəʊˈɔːdɪneɪt/",
+      "meaning_zh": "v. 协调；配合"
+    },
+    {
+      "word": "disrupt",
+      "phonetic": "/dɪsˈrʌpt/",
+      "meaning_zh": "v. 扰乱；破坏"
+    },
+    {
+      "word": "flexible",
+      "phonetic": "/ˈfleksəbl/",
+      "meaning_zh": "adj. 灵活的；可变通的"
+    },
+    {
+      "word": "transform",
+      "phonetic": "/trænsˈfɔːm/",
+      "meaning_zh": "v. 改变；转化"
+    },
+    {
+      "word": "reliable",
+      "phonetic": "/rɪˈlaɪəbl/",
+      "meaning_zh": "adj. 可靠的；可信赖的"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "artificial intelligence",
+      "meaning_zh": "人工智能"
+    },
+    {
+      "text": "warning signs",
+      "meaning_zh": "警告信号；早期征兆"
+    },
+    {
+      "text": "cognitive decline",
+      "meaning_zh": "认知衰退；认知能力下降"
+    },
+    {
+      "text": "everyday speech",
+      "meaning_zh": "日常语言；日常说话"
+    },
+    {
+      "text": "peer-reviewed journals",
+      "meaning_zh": "同行评审期刊"
+    },
+    {
+      "text": "keep pace with",
+      "meaning_zh": "跟上……的步伐"
+    },
+    {
+      "text": "aging population",
+      "meaning_zh": "老龄化人口"
+    },
+    {
+      "text": "staff turnover",
+      "meaning_zh": "员工流动率；人员更替"
+    },
+    {
+      "text": "on a large scale",
+      "meaning_zh": "大规模地"
+    },
+    {
+      "text": "brain health",
+      "meaning_zh": "大脑健康"
+    },
+    {
+      "text": "human judgment",
+      "meaning_zh": "人工判断；主观判断"
+    },
+    {
+      "text": "memory loss",
+      "meaning_zh": "记忆力减退；失忆"
+    },
+    {
+      "text": "interfere with",
+      "meaning_zh": "干扰；妨碍"
+    },
+    {
+      "text": "daily life",
+      "meaning_zh": "日常生活"
+    },
+    {
+      "text": "in real time",
+      "meaning_zh": "实时地"
+    },
+    {
+      "text": "task performance",
+      "meaning_zh": "任务表现"
+    },
+    {
+      "text": "medical appointments",
+      "meaning_zh": "就医预约；复诊"
+    },
+    {
+      "text": "care plans",
+      "meaning_zh": "护理计划"
+    },
+    {
+      "text": "health care workers",
+      "meaning_zh": "医护人员"
+    },
+    {
+      "text": "diverse communities",
+      "meaning_zh": "不同群体；多元社区"
+    },
+    {
+      "text": "bridging the gap",
+      "meaning_zh": "弥合差距；架起桥梁"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "main",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "An AI framework that analyzes everyday speech to detect early signs of Alzheimer's disease quickly.",
+        "Why older Americans are moving out of senior care homes into private clinics.",
+        "A new medication developed at Penn State that cures memory loss in one minute.",
+        "How paper-based exams replaced artificial intelligence in U.S. hospitals."
+      ],
+      "answer": 0,
+      "explanation": "文章主要介绍宾夕法尼亚州立大学研究人员开发的一种人工智能框架，它能在不到一分钟内通过分析日常说话的细微特征，更快、更客观地发现阿尔茨海默病等认知衰退的早期迹象，并有望应用于养老和记忆护理机构。",
+      "evidence": [
+        {
+          "paragraph": 0,
+          "quote": "researchers at Penn State have developed an artificial intelligence framework that can detect subtle warning signs of cognitive decline from everyday speech in under a minute."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "detail",
+      "prompt": "According to the second paragraph, why is conventional dementia screening difficult to carry out widely?",
+      "options": [
+        "Patients refuse to speak during 15-minute paper exams.",
+        "Paper tests take considerable time, vary by examiner, and face a shortage of specialists and stable care staff.",
+        "Geriatricians prefer using eye-tracking devices instead of talking with older patients.",
+        "Health clinics in the United States are prohibited from screening adults aged 65 and older."
+      ],
+      "answer": 1,
+      "explanation": "第二段指出，传统纸质测试通常需要占用工作人员10至15分钟，结果会因施测者不同而有所差异，且容易忽略细微变化；与此同时，美国老年医学专家严重短缺（约每1万名老年患者仅有1名专科医生），养老机构人员流动率也很高，导致常规筛查难以大规模开展。",
+      "evidence": [
+        {
+          "paragraph": 1,
+          "quote": "Traditional paper-based tests usually require 10 to 15 minutes of staff time, can vary depending on who gives the exam, and often overlook minor changes in thinking."
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "inference",
+      "prompt": "What can be inferred from the fourth and fifth paragraphs about how the researchers view the role of AI in dementia care?",
+      "options": [
+        "AI agents are designed to make final medical decisions without any human doctors.",
+        "Static software is more helpful than agentic AI because it uses the same fixed questions for everyone.",
+        "AI tools are intended to assist clinicians and improve early prevention rather than replace medical staff.",
+        "The Penn State tool has already been approved as the standard test in all assisted living facilities."
+      ],
+      "answer": 2,
+      "explanation": "第四段提到AI系统可以在就诊间隙追踪患者变化以协助调整护理计划，第五段明确强调人工智能旨在支持而非取代医护人员，通过减少文书工作并突出重要趋势推动早期预防，且目前仍在推进落地验证。由此可推断，研究者将AI定位为辅助临床医生、促进早期预防的工具，而非替代医护人员。",
+      "evidence": [
+        {
+          "paragraph": 4,
+          "quote": "the researchers stress that artificial intelligence is meant to support health care workers rather than replace them."
+        }
+      ]
+    }
+  ]
+}
