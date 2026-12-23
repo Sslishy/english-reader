@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-23",
+  "title": "Scientists Uncover Hidden Stages in How 'Forever Chemicals' Break Apart",
+  "title_zh": "科学家揭示“永久性化学物质”在高温下分解的隐秘阶段",
+  "source_name": "ScienceDaily — Scientists discover a hidden weakness in “forever chemicals”",
+  "source_url": "https://www.sciencedaily.com/releases/2026/12/261218015830.htm",
+  "level": "B1–B2 · 雅思 5.5–6.5",
+  "summary_zh": "据《科学日报》（ScienceDaily）2026年12月报道，新泽西理工学院（NJIT）与密苏里大学的研究人员在《自然·通讯》发表研究，利用放置在火焰旁的高分辨质谱仪，首次系统捕捉到被称为“永久性化学物质”的全氟和多氟烷基物质（PFAS）在高温分解时转瞬即逝的中间产物。这项发现不仅揭示了强韧化学键逐步断裂的具体路径，还为优化土壤和废水处理工艺、减少有害副产物与能耗提供了重要依据。",
+  "paragraphs": [
+    "For decades, scientists and environmental engineers have struggled to destroy PFAS, a large group of synthetic chemicals widely known as \"forever chemicals.\" Used in everyday items ranging from nonstick cookware and water-resistant fabrics to firefighting foams, these persistent substances rely on remarkably strong chemical bonds. While those bonds make products durable, they also prevent PFAS from breaking down naturally, allowing them to accumulate in water, soil, and living organisms. Now, in a December 2026 study published in Nature Communications, researchers from the New Jersey Institute of Technology (NJIT) and the University of Missouri report uncovering hidden stages in how PFAS decompose under extreme heat.",
+    "Although high temperatures can break PFAS molecules apart, the exact chain of reactions has remained difficult to observe directly. Many of the short-lived compounds formed along the way exist for only fractions of a second before disappearing. To overcome this challenge, NJIT professor Hao Chen and University of Missouri researcher Feng Xiao placed a high-resolution mass spectrometer right beside a hot flame. By measuring molecules on the spot, the team captured each fleeting intermediate and fragment before it vanished. This setup allowed them to systematically compare several common PFAS families, including perfluoroalkyl carboxylic acids (PFCAs) and perfluoroalkyl sulfonic acids (PFSAs).",
+    "Next, the researchers combined their flame measurements with isotope labeling and chemical trapping to trace how each intermediate formed. Their experiments confirmed several proposed breakdown routes in which long carbon chains gradually shorten as carbon-carbon, carbon-fluorine, and carbon-sulfur bonds split apart. In another test, adding hydrogen peroxide while heating a PFAS compound improved parts of the breakdown process. Although this finding is still preliminary, it suggests that a clearer view of the underlying chemistry could help scientists control and speed up PFAS destruction rather than relying on heat alone.",
+    "A better understanding of these reactions could also improve practical systems used to treat contaminated soil, industrial waste, and spent water filters. University of Missouri doctoral student Alireza Arhami Dolatabad explained that many existing heating units were originally designed for general waste rather than PFAS. As a result, heating polluted materials can trigger side reactions that produce harmful gases, damage equipment, and increase maintenance costs. By mapping how unwanted compounds arise, engineers may optimize temperature and operating conditions to destroy PFAS more cleanly without simply burning extra fuel.",
+    "Even with these encouraging results, the researchers warn that breaking the initial molecules apart does not automatically mean the waste is safe. First author Yongqing Yang emphasized that tracking where all the fluorine ends up remains a top priority for future work. Scientists still need to verify whether the fluorine turns into inorganic compounds that can be safely collected or remains in forms that pose environmental risks. Backed by the U.S. National Science Foundation, the team now plans to study a wider range of PFAS and test alternative methods such as electrochemical breakdown."
+  ],
+  "paragraphs_zh": [
+    "几十年来，科学家和环境工程师一直难以彻底销毁PFAS——一大类被广泛称为“永久性化学物质”的人工合成化学品。从不粘锅涂层、防水织物到灭火泡沫，这些日常用品中都能见到它们的身影；而这些持久存在的物质之所以难以消除，是因为它们依赖极其牢固的化学键。这些化学键在赋予产品耐用性的同时，也阻止了PFAS在自然界中自行分解，使其得以在水体、土壤和生物体内不断积累。如今，在2026年12月发表于《自然·通讯》的一项研究中，新泽西理工学院（NJIT）与密苏里大学的研究人员报告称，他们发现了PFAS在极端高温下分解的隐秘阶段。",
+    "尽管高温能够拆散PFAS分子，但这一过程中精确的连锁反应长期以来却很难被直接观测到。途中生成的许多短寿命化合物往往只存在几分之一秒便会消失。为了克服这一挑战，新泽西理工学院教授陈浩（Hao Chen）与密苏里大学研究员肖峰（Feng Xiao）将一台高分辨率质谱仪直接放置在了高温火焰旁。通过在现场实时测量分子，团队在每一个转瞬即逝的中间产物和碎片消失之前成功将其捕获。这一装置使他们得以系统地对比多种常见的PFAS类别，包括全氟烷基羧酸（PFCAs）和全氟烷基磺酸（PFSAs）。",
+    "随后，研究人员将火焰测量结果与同位素标记和化学捕获技术相结合，追踪每种中间产物的形成过程。实验证实了此前提出的几条分解路径：随着碳—碳键、碳—氟键和碳—硫键逐步断裂，较长的碳链会一点点缩短。在另一项测试中，团队发现在加热某种PFAS化合物的同时加入过氧化氢，能够改善部分分解过程。尽管这一发现尚属初步，但它表明，只要更清晰地掌握背后的化学原理，科学家就有望主动调控并加速PFAS的销毁，而不必仅仅依赖高温。",
+    "对这些反应的深入理解还有望改进用于处理受污染土壤、工业废物以及废旧滤水材料的实用系统。密苏里大学博士生阿里礼萨·阿尔哈米·多拉塔巴德（Alireza Arhami Dolatabad）解释说，许多现有的加热设备最初并非专门为销毁PFAS而设计，而是用于处理普通废物。因此，加热受污染材料时可能会引发副反应，产生有害气体、损坏设备并推高维护成本。通过摸清这些有害化合物是如何产生的，工程师或许能够优化温度和运行条件，在不单纯多烧燃料的前提下更洁净地销毁PFAS。",
+    "即便取得了这些令人鼓舞的成果，研究人员仍提醒，将最初的分子拆解并不自动意味着处理后的废物就已经安全。该研究第一作者杨永清（Yongqing Yang）强调，追踪所有氟元素的最终去向仍然是未来工作的首要任务。科学家仍需核实这些氟究竟是转化成了可安全收集的无机化合物，还是继续以可能构成环境风险的其他形式存在。在美国国家科学基金会的资助下，该团队下一步计划研究更广泛的PFAS种类，并测试电化学分解等替代方法。"
+  ],
+  "key_words": [
+    {
+      "word": "synthetic",
+      "phonetic": "/sɪnˈθetɪk/",
+      "meaning_zh": "adj. 合成的；人造的"
+    },
+    {
+      "word": "persistent",
+      "phonetic": "/pəˈsɪstənt/",
+      "meaning_zh": "adj. 持久存在的；难消除的"
+    },
+    {
+      "word": "accumulate",
+      "phonetic": "/əˈkjuːmjəleɪt/",
+      "meaning_zh": "v. 积累；积聚"
+    },
+    {
+      "word": "decompose",
+      "phonetic": "/ˌdiːkəmˈpəʊz/",
+      "meaning_zh": "v. 分解"
+    },
+    {
+      "word": "intermediate",
+      "phonetic": "/ˌɪntəˈmiːdiət/",
+      "meaning_zh": "n. 中间产物；adj. 中间的"
+    },
+    {
+      "word": "fragment",
+      "phonetic": "/ˈfræɡmənt/",
+      "meaning_zh": "n. 碎片；片段"
+    },
+    {
+      "word": "preliminary",
+      "phonetic": "/prɪˈlɪmɪnəri/",
+      "meaning_zh": "adj. 初步的；预备性的"
+    },
+    {
+      "word": "contaminated",
+      "phonetic": "/kənˈtæmɪneɪtɪd/",
+      "meaning_zh": "adj. 受污染的"
+    },
+    {
+      "word": "optimize",
+      "phonetic": "/ˈɒptɪmaɪz/",
+      "meaning_zh": "v. 优化；使最有效"
+    },
+    {
+      "word": "alternative",
+      "phonetic": "/ɔːlˈtɜːnətɪv/",
+      "meaning_zh": "adj. 替代的；可供选择的"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "forever chemicals",
+      "meaning_zh": "永久性化学物质"
+    },
+    {
+      "text": "ranging from",
+      "meaning_zh": "范围从……到……"
+    },
+    {
+      "text": "chemical bonds",
+      "meaning_zh": "化学键"
+    },
+    {
+      "text": "breaking down",
+      "meaning_zh": "分解"
+    },
+    {
+      "text": "living organisms",
+      "meaning_zh": "生物体"
+    },
+    {
+      "text": "extreme heat",
+      "meaning_zh": "极端高温"
+    },
+    {
+      "text": "chain of reactions",
+      "meaning_zh": "连锁反应；一连串反应"
+    },
+    {
+      "text": "fractions of a second",
+      "meaning_zh": "几分之一秒；极短时间"
+    },
+    {
+      "text": "overcome this challenge",
+      "meaning_zh": "克服这一挑战"
+    },
+    {
+      "text": "on the spot",
+      "meaning_zh": "当场；在现场"
+    },
+    {
+      "text": "carbon chains",
+      "meaning_zh": "碳链"
+    },
+    {
+      "text": "split apart",
+      "meaning_zh": "裂解；分裂开来"
+    },
+    {
+      "text": "underlying chemistry",
+      "meaning_zh": "背后的化学原理"
+    },
+    {
+      "text": "practical systems",
+      "meaning_zh": "实用系统"
+    },
+    {
+      "text": "contaminated soil",
+      "meaning_zh": "受污染的土壤"
+    },
+    {
+      "text": "industrial waste",
+      "meaning_zh": "工业废物"
+    },
+    {
+      "text": "side reactions",
+      "meaning_zh": "副反应"
+    },
+    {
+      "text": "maintenance costs",
+      "meaning_zh": "维护成本"
+    },
+    {
+      "text": "operating conditions",
+      "meaning_zh": "运行条件"
+    },
+    {
+      "text": "top priority",
+      "meaning_zh": "首要任务；当务之急"
+    },
+    {
+      "text": "environmental risks",
+      "meaning_zh": "环境风险"
+    },
+    {
+      "text": "a wider range of",
+      "meaning_zh": "更广泛的一系列"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "main",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "A study revealing hidden short-lived steps in how PFAS break down under extreme heat.",
+        "A ban on nonstick cookware and firefighting foams across the United States.",
+        "Why hydrogen peroxide has replaced all existing waste-heating furnaces worldwide.",
+        "How fluorine gas is collected from contaminated soil for industrial manufacturing."
+      ],
+      "answer": 0,
+      "explanation": "文章主要报道了新泽西理工学院与密苏里大学研究人员发表在《自然·通讯》上的研究：他们借助火焰旁的高分辨率质谱仪捕捉到“永久性化学物质”PFAS高温分解时的短寿命中间产物，揭示了其化学键断裂机制及改进热处理技术的方向。",
+      "evidence": [
+        {
+          "paragraph": 0,
+          "quote": "researchers from the New Jersey Institute of Technology (NJIT) and the University of Missouri report uncovering hidden stages in how PFAS decompose under extreme heat."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "detail",
+      "prompt": "According to the second paragraph, how did the researchers capture the short-lived compounds formed during PFAS breakdown?",
+      "options": [
+        "By freezing the chemicals before heating them inside a sealed container.",
+        "By placing a high-resolution mass spectrometer right beside a hot flame.",
+        "By waiting several hours until the fragments settled inside water filters.",
+        "By relying on computer models instead of laboratory measurements."
+      ],
+      "answer": 1,
+      "explanation": "第二段明确指出，由于PFAS分解过程中生成的化合物往往只存在几分之一秒，研究人员将高分辨率质谱仪直接放在高温火焰旁进行现场测量，从而在转瞬即逝的中间产物和碎片消失前将其捕获。",
+      "evidence": [
+        {
+          "paragraph": 1,
+          "quote": "placed a high-resolution mass spectrometer right beside a hot flame. By measuring molecules on the spot, the team captured each fleeting intermediate and fragment before it vanished."
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "inference",
+      "prompt": "What can be inferred from the fourth and fifth paragraphs about future PFAS treatment?",
+      "options": [
+        "Simply raising furnace temperatures is the cheapest and safest way to destroy all PFAS.",
+        "Existing waste furnaces were originally built to prevent all unwanted PFAS side reactions.",
+        "Understanding intermediate reactions can reduce harmful byproducts, though scientists must still verify where fluorine ends up.",
+        "Electrochemical methods have already eliminated the need to track fluorine in ecosystems."
+      ],
+      "answer": 2,
+      "explanation": "第四段指出，摸清中间产物的形成机制可帮助工程师优化温度和运行条件，在不额外消耗过多燃料的情况下减少有害副反应并降低维护成本；第五段同时强调，初步分解并不等于废物完全安全，追踪所有氟元素的最终去向仍是未来的首要任务。由此可以推断，理解中间反应虽能减少有害副产物，但科学家仍须核实氟元素的最终去向。",
+      "evidence": [
+        {
+          "paragraph": 3,
+          "quote": "By mapping how unwanted compounds arise, engineers may optimize temperature and operating conditions to destroy PFAS more cleanly without simply burning extra fuel."
+        },
+        {
+          "paragraph": 4,
+          "quote": "tracking where all the fluorine ends up remains a top priority for future work."
+        }
+      ]
+    }
+  ]
+}
