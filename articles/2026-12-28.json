@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-28",
+  "title": "A $60 Blood Test Could Spot Lung Cancer Using Light Patterns",
+  "title_zh": "仅需60美元的血液检测利用光信号模式有望精准识别肺癌",
+  "source_name": "ScienceDaily — Scientists develop $60 blood test that detects lung cancer with remarkable accuracy",
+  "source_url": "https://www.sciencedaily.com/releases/2026/12/261213035452.htm",
+  "level": "B1–B2 · 雅思 5.5–6.5",
+  "summary_zh": "据《科学日报》（ScienceDaily）2026年12月26日报道，以色列特拉维夫大学尤瓦尔·埃本斯坦（Yuval Ebenstein）教授领衔的研究团队在《自然·精准肿瘤学》（Nature Precision Oncology）发表最新成果，开发出一种单次仅约60美元的肺癌血液检测方法。该方法无需昂贵复杂的DNA测序，而是将血液中游离DNA附着荧光标记后结合特制芯片，通过光学扫描仪读取肿瘤留下的化学“指纹”。在对103名受试者的盲法验证中，该检测识别2至4期肺癌的灵敏度达93.1%、特异度达90.3%，还能区分两种主要肺癌亚型，并展现出追踪治疗效果的潜力。",
+  "paragraphs": [
+    "Lung cancer remains the leading cause of cancer-related deaths around the world, largely because the disease is often discovered too late or requires complex tests to confirm. In a study reported by ScienceDaily on December 26, 2026, researchers at Tel Aviv University introduced a low-cost blood test that could make screening much simpler and more accessible. Led by Professor Yuval Ebenstein alongside colleagues from JaxBio Technologies, Bnai Zion Medical Center, and Sheba Medical Center, the team published its findings in Nature Precision Oncology. Rather than relying on expensive genetic sequencing, the new method reads tiny chemical patterns left by tumors in the bloodstream. In patients with stage two to stage four lung cancer, the test achieved 93.1 percent sensitivity and 90.3 percent specificity.",
+    "Today, doctors mainly depend on CT scans to look for early signs of lung cancer in high-risk patients. However, these scans frequently reveal suspicious spots in the lungs that later turn out to be completely harmless. As a result, some patients endure stressful follow-up procedures, including unnecessary tissue biopsies or even surgery. Existing blood-based tests, often called liquid biopsies, could reduce these risks, yet most of them rely on full DNA sequencing. Because sequencing demands costly laboratory equipment and heavy computing power, such tests remain out of reach for many clinics and hospitals.",
+    "To overcome this barrier, Ebenstein's group designed an optical approach that works in standard clinical laboratories. First, technicians extract fragments of cell-free DNA from a patient's blood sample and attach a glowing fluorescent marker to them. Next, the sample is placed onto a specially engineered chip that captures the DNA strands. An optical scanner then records the light patterns emitted across the chip, turning chemical marks on the DNA into a clear biological signature. The entire process takes two to three days and costs around 60 dollars per sample, making it far cheaper than conventional sequencing.",
+    "The researchers tested their method in a study involving 103 participants, made up of 51 people diagnosed with lung cancer and 52 healthy volunteers. By training an analytical model on these samples, the scientists identified a distinct chemical fingerprint spanning 170 regions of the human genome. They then verified the model using blinded testing on a separate group of participants, where it maintained strong diagnostic accuracy. Notably, the test could also distinguish between the two most common forms of lung cancer, adenocarcinoma and squamous cell carcinoma, because each subtype leaves a slightly different pattern.",
+    "Beyond initial diagnosis, the blood test may eventually help doctors check whether a patient's therapy is actually working. During the study, shifts in patients' DNA patterns closely matched results seen on hospital imaging scans. When treatment succeeded, a patient's chemical signature began to resemble that of a healthy person, whereas non-responding patients showed little change. Still, the researchers emphasize that these findings are preliminary and must be confirmed in much larger clinical trials. If future studies succeed, the affordable blood test could work alongside CT scans to catch cancer earlier and guide better treatment decisions."
+  ],
+  "paragraphs_zh": [
+    "肺癌至今仍是全球癌症相关死亡的首要原因，这在很大程度上是因为该疾病常常发现过晚，或者需要复杂的检查才能确诊。据《科学日报》2026年12月26日报道，以色列特拉维夫大学的研究人员推出了一种低成本血液检测方法，有望让肺癌筛查变得更加简便且易于普及。该团队由尤瓦尔·埃本斯坦（Yuval Ebenstein）教授领衔，并联合JaxBio Technologies、Bnai Zion医疗中心和Sheba医疗中心的科研人员，将研究成果发表在《自然·精准肿瘤学》杂志上。新方法不依赖昂贵的基因测序，而是读取肿瘤在血液中留下的微小化学特征模式。在二期至四期肺癌患者中，这项检测达到了93.1%的灵敏度和90.3%的特异度。",
+    "目前，医生主要依靠CT扫描来为高风险人群排查肺癌的早期迹象。然而，这类扫描经常在肺部发现可疑斑点，但事后却证明完全无害。因此，一些患者不得不经历令人煎熬的后续检查，包括不必要的组织活检甚至手术。现有的血液检测（通常称为液体活检）本可以降低这些风险，但其中大多数依赖完整的DNA测序。由于测序需要昂贵的实验设备和强大的计算能力，这类检测对许多诊所和医院而言仍然遥不可及。",
+    "为了克服这一障碍，埃本斯坦团队设计了一种适用于普通临床实验室的光学检测方案。首先，技术人员从患者的血液样本中提取游离DNA片段，并为其附着发光的荧光标记物。接着，样本被滴加到一种专门设计的芯片上，以捕获这些DNA链。随后，光学扫描仪记录芯片上发出的光信号模式，将DNA上的化学标记转化为清晰的生物特征。整个检测流程需要两到三天，每份样本的成本约为60美元，远低于传统测序。",
+    "研究人员在一项涵盖103名受试者的研究中检验了这一方法，其中包括51名确诊肺癌的患者和52名健康志愿者。通过在这些样本上训练分析模型，科学家们识别出横跨人类基因组170个区域的独特化学指纹。随后，他们利用盲法检测在另一组受试者中验证了该模型，结果依然保持了很高的诊断准确率。值得注意的是，该检测还能区分腺癌和鳞状细胞癌这两种最常见的肺癌亚型，因为每种亚型留下的特征模式都略有不同。",
+    "除了初步诊断之外，这项血液检测未来还可能帮助医生判断患者的治疗是否真正有效。研究期间，患者DNA模式的变化与医院影像扫描看到的结果高度吻合。当治疗奏效时，患者的化学特征会开始变得更接近健康人；而对治疗无反应的患者则几乎没有变化。不过，研究人员强调，这些结果仍属初步发现，必须在规模大得多的临床试验中加以证实。如果后续研究获得成功，这种平价血液检测将有望与CT扫描配合使用，从而更早发现癌症并指导制定更合理的治疗决策。"
+  ],
+  "key_words": [
+    {
+      "word": "accessible",
+      "phonetic": "/əkˈsesəbl/",
+      "meaning_zh": "adj. 易获得的；易使用的"
+    },
+    {
+      "word": "suspicious",
+      "phonetic": "/səˈspɪʃəs/",
+      "meaning_zh": "adj. 可疑的；令人怀疑的"
+    },
+    {
+      "word": "harmless",
+      "phonetic": "/ˈhɑːmləs/",
+      "meaning_zh": "adj. 无害的；不会造成伤害的"
+    },
+    {
+      "word": "endure",
+      "phonetic": "/ɪnˈdjʊə(r)/",
+      "meaning_zh": "v. 忍受；经历"
+    },
+    {
+      "word": "extract",
+      "phonetic": "/ɪkˈstrækt/",
+      "meaning_zh": "v. 提取；抽取"
+    },
+    {
+      "word": "conventional",
+      "phonetic": "/kənˈvenʃənl/",
+      "meaning_zh": "adj. 常规的；传统的"
+    },
+    {
+      "word": "distinct",
+      "phonetic": "/dɪˈstɪŋkt/",
+      "meaning_zh": "adj. 明显的；截然不同的"
+    },
+    {
+      "word": "diagnostic",
+      "phonetic": "/ˌdaɪəɡˈnɒstɪk/",
+      "meaning_zh": "adj. 诊断的；用于判断病情的"
+    },
+    {
+      "word": "resemble",
+      "phonetic": "/rɪˈzembl/",
+      "meaning_zh": "v. 与……相似；像"
+    },
+    {
+      "word": "preliminary",
+      "phonetic": "/prɪˈlɪmɪnəri/",
+      "meaning_zh": "adj. 初步的；预备性的"
+    }
+  ],
+  "phrases": [
+    {
+      "text": "leading cause",
+      "meaning_zh": "主要原因；首要死因"
+    },
+    {
+      "text": "around the world",
+      "meaning_zh": "在世界各地"
+    },
+    {
+      "text": "blood test",
+      "meaning_zh": "血液检测；验血"
+    },
+    {
+      "text": "in the bloodstream",
+      "meaning_zh": "在血液循环中"
+    },
+    {
+      "text": "early signs",
+      "meaning_zh": "早期迹象"
+    },
+    {
+      "text": "turn out to be",
+      "meaning_zh": "结果证明是；原来是"
+    },
+    {
+      "text": "as a result",
+      "meaning_zh": "因此；结果"
+    },
+    {
+      "text": "computing power",
+      "meaning_zh": "计算能力；算力"
+    },
+    {
+      "text": "out of reach",
+      "meaning_zh": "遥不可及；难以企及"
+    },
+    {
+      "text": "overcome this barrier",
+      "meaning_zh": "克服这一障碍"
+    },
+    {
+      "text": "blood sample",
+      "meaning_zh": "血液样本"
+    },
+    {
+      "text": "optical scanner",
+      "meaning_zh": "光学扫描仪"
+    },
+    {
+      "text": "biological signature",
+      "meaning_zh": "生物特征；生物学信号特征"
+    },
+    {
+      "text": "diagnosed with",
+      "meaning_zh": "被诊断患有……"
+    },
+    {
+      "text": "chemical fingerprint",
+      "meaning_zh": "化学指纹"
+    },
+    {
+      "text": "diagnostic accuracy",
+      "meaning_zh": "诊断准确率"
+    },
+    {
+      "text": "distinguish between",
+      "meaning_zh": "区分；辨别"
+    },
+    {
+      "text": "initial diagnosis",
+      "meaning_zh": "初步诊断"
+    },
+    {
+      "text": "clinical trials",
+      "meaning_zh": "临床试验"
+    },
+    {
+      "text": "work alongside",
+      "meaning_zh": "与……配合使用；协同工作"
+    },
+    {
+      "text": "treatment decisions",
+      "meaning_zh": "治疗决策"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "main",
+      "prompt": "What is the passage mainly about?",
+      "options": [
+        "A low-cost blood test that identifies lung cancer DNA patterns using light instead of expensive sequencing.",
+        "Why CT scans should be completely replaced by genetic sequencing in all hospitals.",
+        "How computing power has doubled the cost of laboratory equipment in Israel.",
+        "A new surgical procedure that removes harmless spots from patients' lungs."
+      ],
+      "answer": 0,
+      "explanation": "文章围绕特拉维夫大学团队开发的新型低成本肺癌血液检测展开，说明其无需昂贵的基因测序，而是利用光学扫描识别游离DNA上的化学指纹，在筛查诊断和疗效监测方面均展现出应用前景。",
+      "evidence": [
+        {
+          "paragraph": 0,
+          "quote": "researchers at Tel Aviv University introduced a low-cost blood test that could make screening much simpler and more accessible."
+        },
+        {
+          "paragraph": 2,
+          "quote": "An optical scanner then records the light patterns emitted across the chip, turning chemical marks on the DNA into a clear biological signature."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "detail",
+      "prompt": "According to the second paragraph, what is one drawback of current CT scans for lung cancer screening?",
+      "options": [
+        "They require patients to wait two to three days for light-pattern analysis.",
+        "They frequently detect suspicious spots that turn out to be harmless, leading to unnecessary procedures.",
+        "They cannot be used on high-risk patients without full DNA sequencing.",
+        "They fail to produce any images of the lungs in standard clinics."
+      ],
+      "answer": 1,
+      "explanation": "第二段明确指出，CT扫描经常在肺部发现最终证明完全无害的可疑斑点，从而使部分患者不得不承受不必要的组织活检甚至手术等后续检查。",
+      "evidence": [
+        {
+          "paragraph": 1,
+          "quote": "these scans frequently reveal suspicious spots in the lungs that later turn out to be completely harmless."
+        },
+        {
+          "paragraph": 1,
+          "quote": "some patients endure stressful follow-up procedures, including unnecessary tissue biopsies or even surgery."
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "inference",
+      "prompt": "What can be inferred from the final paragraph about the future use of the new blood test?",
+      "options": [
+        "It is already approved to replace all hospital imaging scans for every type of cancer.",
+        "It works only for patients whose treatment has failed to produce any change.",
+        "Further large-scale validation is required before it can regularly assist doctors alongside imaging tests.",
+        "Doctors will stop monitoring treatment responses once the test costs less than 60 dollars."
+      ],
+      "answer": 2,
+      "explanation": "最后一段指出，研究人员强调目前的结果仍属初步发现，必须在规模大得多的临床试验中加以证实，若未来研究成功，该检测有望与CT扫描配合使用。由此可推断，在正式常规辅助医生之前，它还需要进一步的大规模验证。",
+      "evidence": [
+        {
+          "paragraph": 4,
+          "quote": "the researchers emphasize that these findings are preliminary and must be confirmed in much larger clinical trials."
+        },
+        {
+          "paragraph": 4,
+          "quote": "If future studies succeed, the affordable blood test could work alongside CT scans to catch cancer earlier and guide better treatment decisions."
+        }
+      ]
+    }
+  ]
+}
